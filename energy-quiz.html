@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172c25">
+<meta name="description" content="Έλεγξε αν το πρόγραμμα ρεύματός σου ταιριάζει στην κατανάλωσή σου με το σύντομο quiz της ELåiVA.">
+<title>Energy Check | ELåiVA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#172c25;--green2:#234438;--gold:#c7a875;--cream:#f6f3ed;--ink:#202923;--muted:#6d766f;--line:#e6e2d9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+.shell{max-width:680px;margin:0 auto;padding:24px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{font-size:20px;letter-spacing:.02em;color:var(--green);font-weight:700}.brand small{font-size:9px;letter-spacing:.16em;display:block;font-weight:500;margin-top:2px}.tag{font-size:10px;letter-spacing:.15em;color:var(--muted)}
+.hero{background:var(--green);color:white;border-radius:20px;padding:30px 26px 28px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-105px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700}.hero h1{font:500 clamp(31px,7vw,46px)/1.08 'Playfair Display',serif;margin:15px 0 12px;max-width:500px}.hero h1 em{color:#d8c29e}.hero p{color:#d7dfd9;line-height:1.6;font-size:14px;max-width:470px;margin:0}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:25px;margin-top:16px;box-shadow:0 12px 35px #18271d08}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:10px}.track{height:5px;background:#ece9e2;border-radius:9px;overflow:hidden}.fill{height:100%;width:25%;background:var(--gold);transition:width .25s}
+.step{display:none}.step.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font:500 27px/1.2 'Playfair Display',serif;margin:24px 0 7px}.hint{font-size:13px;color:var(--muted);margin:0 0 19px;line-height:1.5}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:57px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:.18s;background:#fff}.choice input:checked+label{border-color:var(--green2);background:#edf2ee;color:var(--green);box-shadow:inset 0 0 0 1px var(--green2)}.choice label:hover{border-color:#9ca99f}
+.actions{display:flex;gap:10px;margin-top:24px}.btn{border:0;border-radius:999px;padding:14px 20px;font:700 13px 'DM Sans';cursor:pointer;transition:.18s}.primary{background:var(--green);color:white;flex:1}.primary:hover{background:var(--green2)}.secondary{background:#f0eee8;color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none}.result.show{display:block}.result-card{background:var(--green);color:white;border-radius:15px;padding:22px;margin:18px 0}.result-card h3{font:500 25px 'Playfair Display';margin:7px 0 9px}.result-card p{color:#d7dfd9;line-height:1.6;font-size:13px;margin:0}
+.result-list{padding-left:18px;color:#465148;font-size:13px;line-height:1.8}
+.form-grid{display:grid;gap:12px;margin-top:18px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:14px 'DM Sans';background:white}.field input:focus{outline:2px solid #c7a87580;border-color:var(--gold)}
+.consent{font-size:11px;line-height:1.5;color:var(--muted);display:flex;gap:9px;align-items:flex-start;margin-top:14px}.consent input{margin-top:3px;accent-color:var(--green)}
+.foot{text-align:center;color:#818980;font-size:10px;line-height:1.6;margin:20px 10px 0}.foot b{color:var(--green)}
+.toast{display:none;padding:12px;background:#edf2ee;color:var(--green);border-radius:10px;font-size:12px;margin-top:12px}
+@media(max-width:430px){.hero{padding:25px 21px}.panel{padding:20px 17px}.choices{grid-template-columns:1fr}.choice label{min-height:50px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">ELåiVA<small>— T&S COMPANY</small></div><div class="tag">ENERGY CHECK</div></header>
+<section class="hero"><div class="eyebrow">4 ΕΡΩΤΗΣΕΙΣ · 1 ΛΕΠΤΟ</div><h1>Το ρεύμα σου.<br><em>Οι επιλογές σου.</em></h1><p>Απάντησε σε λίγες σύντομες ερωτήσεις και δες τι αξίζει να ελέγξεις στο πρόγραμμα ηλεκτρικής ενέργειας που έχεις.</p></section>
+<main class="panel" id="quiz">
+<div class="progress-head"><span id="progressLabel">ΕΡΩΤΗΣΗ 1 ΑΠΟ 4</span><span id="progressPct">25%</span></div><div class="track"><div class="fill" id="progressFill"></div></div>
+<form id="quizForm">
+<section class="step active" data-step="0"><h2>Ποιος είναι ο πάροχός σου;</h2><p class="hint">Επίλεξε τον πάροχο που αναγράφεται στον λογαριασμό σου.</p><div class="choices">
+<div class="choice"><input required type="radio" name="provider" id="p0" value="ΔΕΗ"><label for="p0">ΔΕΗ</label></div><div class="choice"><input required type="radio" name="provider" id="p1" value="Protergia"><label for="p1">Protergia</label></div><div class="choice"><input required type="radio" name="provider" id="p2" value="ΗΡΩΝ"><label for="p2">ΗΡΩΝ</label></div><div class="choice"><input required type="radio" name="provider" id="p3" value="Άλλος πάροχος"><label for="p3">Άλλος πάροχος</label></div><div class="choice"><input required type="radio" name="provider" id="p4" value="Δεν γνωρίζω"><label for="p4">Δεν γνωρίζω</label></div>
+</div></section>
+<section class="step" data-step="1"><h2>Πόση είναι η κατανάλωσή σου;</h2><p class="hint">Αν δεν γνωρίζεις τις kWh, μπορείς να επιλέξεις «Δεν γνωρίζω».</p><div class="choices">
+<div class="choice"><input required type="radio" name="usage" id="u0" value="Έως 200 kWh"><label for="u0">Έως 200 kWh</label></div><div class="choice"><input required type="radio" name="usage" id="u1" value="200–400 kWh"><label for="u1">200–400 kWh</label></div><div class="choice"><input required type="radio" name="usage" id="u2" value="400–700 kWh"><label for="u2">400–700 kWh</label></div><div class="choice"><input required type="radio" name="usage" id="u3" value="Πάνω από 700 kWh"><label for="u3">Πάνω από 700 kWh</label></div><div class="choice"><input required type="radio" name="usage" id="u4" value="Δεν γνωρίζω"><label for="u4">Δεν γνωρίζω</label></div>
+</div></section>
+<section class="step" data-step="2"><h2>Πόσο πληρώνεις περίπου;</h2><p class="hint">Σκέψου έναν συνηθισμένο λογαριασμό σου, όχι απαραίτητα τον πιο πρόσφατο.</p><div class="choices">
+<div class="choice"><input required type="radio" name="bill" id="b0" value="Έως 50€"><label for="b0">Έως 50€</label></div><div class="choice"><input required type="radio" name="bill" id="b1" value="50–80€"><label for="b1">50–80€</label></div><div class="choice"><input required type="radio" name="bill" id="b2" value="80–120€"><label for="b2">80–120€</label></div><div class="choice"><input required type="radio" name="bill" id="b3" value="Πάνω από 120€"><label for="b3">Πάνω από 120€</label></div><div class="choice"><input required type="radio" name="bill" id="b4" value="Δεν είμαι σίγουρος/η"><label for="b4">Δεν είμαι σίγουρος/η</label></div>
+</div></section>
+<section class="step" data-step="3"><h2>Τι τιμολόγιο έχεις;</h2><p class="hint">Αν δεν είσαι σίγουρος/η, επίλεξε «Δεν γνωρίζω».</p><div class="choices">
+<div class="choice"><input required type="radio" name="plan" id="t0" value="Σταθερό (μπλε)"><label for="t0">Σταθερό (μπλε)</label></div><div class="choice"><input required type="radio" name="plan" id="t1" value="Κυμαινόμενο (πράσινο)"><label for="t1">Κυμαινόμενο (πράσινο)</label></div><div class="choice"><input required type="radio" name="plan" id="t2" value="Κίτρινο"><label for="t2">Κίτρινο</label></div><div class="choice"><input required type="radio" name="plan" id="t3" value="Δεν γνωρίζω"><label for="t3">Δεν γνωρίζω</label></div>
+</div></section>
+<div class="actions" id="nav"><button type="button" class="btn secondary" id="back" disabled>Πίσω</button><button type="button" class="btn primary" id="next">Επόμενο</button></div>
+</form>
+<section class="result" id="result"><div class="eyebrow">Η ΕΙΚΟΝΑ ΤΗΣ ΚΑΤΑΝΑΛΩΣΗΣ ΣΟΥ</div><h2>Έχεις λόγο να το ελέγξεις.</h2><div class="result-card"><div class="eyebrow">ELåiVA · ENERGY CHECK</div><h3 id="resultTitle">Το επόμενο βήμα είναι ένας έλεγχος.</h3><p id="resultText"></p></div><p class="hint">Οι απαντήσεις σου δεν αρκούν από μόνες τους για να υπολογιστεί πιθανή εξοικονόμηση. Για ουσιαστική σύγκριση χρειάζονται οι χρεώσεις και οι όροι του λογαριασμού σου.</p>
+<h2 style="font-size:23px;margin-top:25px">Θέλεις να επικοινωνήσουμε μαζί σου;</h2><p class="hint">Συμπλήρωσε τα στοιχεία σου για να ζητήσεις έναν αρχικό έλεγχο.</p>
+<form id="contactForm"><div class="form-grid"><div class="field"><label for="name">Ονοματεπώνυμο</label><input id="name" name="name" autocomplete="name" placeholder="Το όνομά σου" required></div><div class="field"><label for="phone">Τηλέφωνο επικοινωνίας</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="69XXXXXXXX" required pattern="[0-9+()\s-]{8,18}"></div></div><label class="consent"><input type="checkbox" id="consent" required><span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου αποκλειστικά για επικοινωνία σχετικά με το αίτημά μου.</span></label><div class="actions"><button type="submit" class="btn primary">Αποστολή αιτήματος</button></div><div class="toast" id="toast" role="status"></div></form>
+<button class="btn secondary" style="width:100%;margin-top:12px" id="restart">Ξανά από την αρχή</button>
+</section>
+</main>
+<footer class="foot"><b>ELåiVA — T&S COMPANY</b><br>Απλές λύσεις. Σωστές επιλογές.<br>Η παρούσα φόρμα αποτελεί αρχικό έλεγχο ενδιαφέροντος και όχι δεσμευτική προσφορά ή εγγύηση εξοικονόμησης.</footer>
+</div>
+<script>
+(()=>{let current=0;const steps=[...document.querySelectorAll('.step')],form=document.getElementById('quizForm'),back=document.getElementById('back'),next=document.getElementById('next');let answers={};
+function show(n){current=n;steps.forEach((s,i)=>s.classList.toggle('active',i===n));back.disabled=n===0;document.getElementById('progressLabel').textContent='ΕΡΩΤΗΣΗ '+(n+1)+' ΑΠΟ 4';document.getElementById('progressPct').textContent=((n+1)*25)+'%';document.getElementById('progressFill').style.width=((n+1)*25)+'%';}
+function value(name){return form.querySelector('input[name="'+name+'"]:checked')?.value||''}
+next.addEventListener('click',()=>{const names=['provider','usage','bill','plan'];const name=names[current];if(!value(name)){const first=steps[current].querySelector('input');first.focus();steps[current].style.outline='1px solid #bd795e';setTimeout(()=>steps[current].style.outline='none',700);return}answers[name]=value(name);if(current<3){show(current+1)}else{document.getElementById('quizForm').style.display='none';document.getElementById('result').classList.add('show');document.getElementById('progressLabel').textContent='ΟΛΟΚΛΗΡΩΘΗΚΕ';document.getElementById('progressPct').textContent='100%';document.getElementById('progressFill').style.width='100%';const uncertain=answers.usage==='Δεν γνωρίζω'||answers.plan==='Δεν γνωρίζω';document.getElementById('resultTitle').textContent=uncertain?'Ας δούμε πρώτα τον λογαριασμό σου.':'Αξίζει μια σύγκριση με βάση τις χρεώσεις σου.';document.getElementById('resultText').textContent='Πάροχος: '+answers.provider+'. Κατανάλωση: '+answers.usage+'. Ποσό λογαριασμού: '+answers.bill+'. Τιμολόγιο: '+answers.plan+'. Με αυτά τα στοιχεία μπορούμε να ξεκινήσουμε έναν αρχικό έλεγχο και να δούμε ποιες πληροφορίες χρειάζονται για σωστή σύγκριση.';document.getElementById('quiz').scrollIntoView({behavior:'smooth'});}});
+back.addEventListener('click',()=>{if(current>0)show(current-1)});
+document.getElementById('restart').addEventListener('click',()=>{form.reset();document.getElementById('contactForm').reset();document.getElementById('quizForm').style.display='block';document.getElementById('result').classList.remove('show');answers={};show(0);document.getElementById('quiz').scrollIntoView({behavior:'smooth'})});
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('consent').checked)return;const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();const subject=encodeURIComponent('Νέο αίτημα Energy Check — ELåiVA');const body=encodeURIComponent('Νέο αίτημα από το ELåiVA Energy Check\n\nΟνοματεπώνυμο: '+name+'\nΤηλέφωνο: '+phone+'\nΠάροχος: '+answers.provider+'\nΚατανάλωση: '+answers.usage+'\nΛογαριασμός: '+answers.bill+'\nΤιμολόγιο: '+answers.plan+'\n\nΟ ενδιαφερόμενος συναίνεσε στην επικοινωνία για το συγκεκριμένο αίτημα.');document.getElementById('toast').style.display='block';document.getElementById('toast').textContent='Ανοίγει το email σου για να σταλεί το αίτημα. Πάτησε «Αποστολή» στο email.';window.location.href='mailto:info@elaiva.site?subject='+subject+'&body='+body;});
+})();
+</script>
+</body></html>
